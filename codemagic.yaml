@@ -15,7 +15,9 @@ workflows:
       cocoapods: default
     scripts:
       - name: Dependencias
-        script: flutter pub get
+        script: |
+          flutter config --no-enable-swift-package-manager
+          flutter pub get
       - name: Firma
         script: xcode-project use-profiles
       - name: Compilar IPA
