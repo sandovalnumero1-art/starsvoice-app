@@ -1,0 +1,31 @@
+workflows:
+  ios-testflight:
+    name: StarsVoice iOS
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    working_directory: apps/mobile_web
+    integrations:
+      app_store_connect: starsvoice
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.starsvoice.app
+      flutter: 3.47.5
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Dependencias
+        script: flutter pub get
+      - name: Firma
+        script: xcode-project use-profiles
+      - name: Compilar IPA
+        script: |
+          flutter build ipa --release \
+            --build-number=$PROJECT_BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - apps/mobile_web/build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
