@@ -26,6 +26,7 @@ workflows:
             --build-number=$PROJECT_BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
+      - build/ios/ipa/*.ipa
       - apps/mobile_web/build/ios/ipa/*.ipa
     publishing:
       app_store_connect:
