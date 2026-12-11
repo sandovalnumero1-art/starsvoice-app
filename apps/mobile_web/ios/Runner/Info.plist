@@ -49,6 +49,10 @@
 	<string>StarsVoice usa la camara para grabar tus videos cantando.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>StarsVoice guarda tus videos en tu galeria.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>StarsVoice accede a tu galeria para que elijas un video o una imagen.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>StarsVoice accede a tu musica para que elijas una cancion para cantar.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>
